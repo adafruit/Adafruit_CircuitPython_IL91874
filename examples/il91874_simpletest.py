@@ -11,16 +11,21 @@ This program only requires the adafruit_il91874 library in /lib
 for CircuitPython 5.0 and above which has displayio support.
 """
 
+import sys
 import time
 
 import board
 import displayio
+import supervisor
 from fourwire import FourWire
 
 import adafruit_il91874
 
-# Used to ensure the display is free in CircuitPython
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # Define the pins needed for display use on the Metro
 spi = board.SPI()
